@@ -4,3 +4,4 @@ mlruns/
 mlflow.db
 .zen/
 *.png
+.zenml-config/
