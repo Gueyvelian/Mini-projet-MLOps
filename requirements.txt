@@ -1,0 +1,13 @@
+pandas
+scikit-learn
+joblib
+matplotlib
+mlflow
+dvc
+zenml[server]
+optuna
+fastapi
+uvicorn
+httpx
+pytest
+flake8
