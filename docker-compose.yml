@@ -1,0 +1,25 @@
+services:
+  mlflow:
+    image: python:3.11-slim
+    command: sh -c "pip install mlflow && mlflow server --host 0.0.0.0 --port 5000"
+    ports: ["5000:5000"]
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.serve
+      args:
+        VERSION: ${VERSION:-v1}
+    image: mlops-serve:${VERSION:-v1}
+    ports: ["8000:8000"]
+    environment:
+      MODEL_VERSION: ${VERSION:-v1}
+
+  trainer:
+    build:
+      context: .
+      dockerfile: Dockerfile.train
+    profiles: ["train"]
+    volumes:
+      - ./data:/app/data
+      - ./mlruns:/app/mlruns
